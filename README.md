@@ -85,10 +85,6 @@ Your API key is saved in `chrome.storage.local` when entered in extension settin
 - PGlite, pgvector, and IndexedDB
 - React Flow for graph visualization
 
-## Acknowledgements
-
-EulerianView is an independent clone and adaptation inspired by [BrowseGraph](https://github.com/talperetz/browsegraph). The original project is available under the MIT License; see its [license](https://github.com/talperetz/browsegraph/blob/main/LICENSE).
-
 ## Contributing
 
 Issues and pull requests are welcome. For a substantial change, open an issue first to discuss the proposal.
