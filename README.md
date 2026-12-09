@@ -1,90 +1,101 @@
-# EulerianView
+<div align="center">
+  <img src="public/icons/icon128.png" width="104" alt="EulerianView logo">
+  <h1>EulerianView</h1>
+  <p><strong>Connect what you browse. Find it when you need it.</strong></p>
+  <p>A Chrome extension for building a searchable knowledge graph from the pages you read.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white" alt="Chrome extension">
+    <img src="https://img.shields.io/badge/Manifest-V3-34A853" alt="Manifest V3">
+    <img src="https://img.shields.io/badge/Version-0.2.0-7C3AED" alt="Version 0.2.0">
+  </p>
+</div>
 
-**Turn the pages you browse into a knowledge graph you can search and ask questions about.**
+## ✨ What you can do
 
-EulerianView is a Chrome Manifest V3 extension that indexes useful web pages, extracts entities and relationships, and builds a personal, cross-page knowledge graph. It combines a local browser database with Google Gemini and optional Chrome Built-in AI.
+- **Capture useful pages** automatically or index one from the side panel.
+- **See page knowledge at a glance** with a summary and a graph of key people, ideas, products, and relationships.
+- **Connect ideas across pages** in an interactive graph on the New Tab page.
+- **Search by meaning** with semantic search, then jump back to a matching passage. Press **Ctrl+K** to focus search.
+- **Ask questions about your indexed pages** and review cited sources in the GraphRAG answer drawer.
+- **Choose how pages are indexed** with automatic indexing, excluded domains, model settings, and optional Chrome Built-in AI.
 
-## Screenshots
+## 🖼️ Screenshots
 
 ### Page side panel
 
-The side panel summarizes a page and shows its extracted knowledge graph. You can index or re-index the active page.
+Review a page summary and its extracted graph, then index or re-index the active tab.
 
-![EulerianView side panel showing a page summary and knowledge graph](docs/images/eulerianview-side-panel.jpg)
+![EulerianView side panel](docs/images/eulerianview-side-panel.jpg)
 
-### Searchable knowledge graph
+### Cross-page knowledge graph
 
-The New Tab page brings indexed pages together into an interactive graph. Search your indexed content or ask a question and review the cited sources.
+Explore connections between concepts across your indexed pages.
 
-![EulerianView interactive knowledge graph](docs/images/eulerianview-knowledge-graph.png)
+![EulerianView cross-page knowledge graph](docs/images/eulerianview-knowledge-graph.png)
 
-## Features
-
-- **Automatic and manual indexing** — Index completed page visits automatically or start indexing from the side panel.
-- **Page summaries and entity graphs** — Extract a summary, entities, and relationships from useful pages.
-- **Cross-page graph** — Explore a graph that connects shared entities from multiple indexed pages.
-- **Semantic search** — Search indexed passages from the New Tab page, with links back to matching pages.
-- **GraphRAG questions and answers** — Ask questions about indexed pages and see source citations.
-- **Local browser storage** — Keep page graphs, preferences, and vector embeddings in browser storage using IndexedDB and PGlite with pgvector.
-- **Bring your own key** — Add your Google Gemini API key in the extension settings.
-- **Optional Chrome Built-in AI** — Use on-device AI for supported filtering and preference tasks when available; cloud Gemini is used as a fallback.
-- **Settings** — Configure AI models, automatic indexing, excluded domains, and local data.
-
-## How it works
+## 🧩 How it works
 
 ```mermaid
 flowchart TD
-    A[Browse a web page] --> B[Extension extracts page text]
+    A[Browse a page] --> B[Extension extracts page text]
     B --> C{Chrome Built-in AI available and enabled?}
-    C -->|Yes| D[Filter and prepare page locally]
+    C -->|Yes| D[Use on-device AI for supported filtering and preference tasks]
     C -->|No| E[Use Gemini for supported AI tasks]
-    D --> F[Gemini extracts page graph and summary]
+    D --> F[Gemini extracts the page graph and summary]
     E --> F
     F --> G[Create text chunks and embeddings]
-    G --> H[(PGlite + pgvector in browser storage)]
+    G --> H[(PGlite and pgvector in browser storage)]
     F --> I[(IndexedDB page graphs and preferences)]
     H --> J[Semantic search and GraphRAG answers]
     I --> J
 ```
 
-## Requirements
+## 🚀 Install from source
 
-- Google Chrome with support for Manifest V3 extensions.
-- Node.js and npm to build from source.
-- A Google Gemini API key for Gemini-powered indexing, embeddings, and question answering. Chrome Built-in AI is optional and depends on browser support and availability.
+### Requirements
 
-## Build and install
+- Google Chrome with Manifest V3 support
+- Node.js and npm
+- A Google Gemini API key for graph extraction, embeddings, and question answering
 
-1. Clone or download this repository, then open a terminal in the project root (the folder containing `package.json`).
-2. Install dependencies and build the extension:
+### Build and load the extension
+
+1. Clone the repository and open its folder:
 
    ```bash
-   npm install
+   git clone https://github.com/onitshubham14/EulerianView.git
+   cd EulerianView
+   ```
+
+2. Install dependencies and create a production build:
+
+   ```bash
+   npm ci
    npm run build
    ```
 
-3. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
-4. Select **Load unpacked** and choose the generated `build` folder inside the project.
-5. Open **EulerianView Settings**, add your Gemini API key, and save. You can also configure a key before building by copying `.env.example` to `.env` and setting `VITE_GOOGLE_GENERATIVE_AI_API_KEY`.
-6. Open a page you want to keep, then use the EulerianView side panel to index it. Open a new tab to explore your graph and search or ask questions.
+3. In Chrome, visit `chrome://extensions` and enable **Developer mode**.
+4. Click **Load unpacked** and select the generated `build` folder.
+5. Open **EulerianView Settings**, add your Gemini API key, and save.
+6. Open a page and use the side panel to index it. Open a new tab to explore your graph, search, or ask a question.
 
-After changing the source, run `npm run build` again and click **Reload** for EulerianView on `chrome://extensions`.
+After editing the source, run `npm run build` again and click **Reload** for EulerianView on `chrome://extensions`.
 
-## Privacy and AI processing
+## 🔐 Privacy and AI processing
 
-EulerianView stores indexed page graphs, preferences, and embeddings in local browser databases. Some AI operations use Google Gemini: page text is sent for graph extraction; text and questions are sent for embeddings; and retrieved passages are sent to generate answers. If Chrome Built-in AI is enabled and available, it handles supported filtering and preference tasks on-device. When it is unavailable, recent page titles used for preference inference may also be sent to Gemini. Operations that require Gemini use the configured Google API key.
+Your page graphs, preferences, and vector embeddings are stored locally in the browser using IndexedDB and PGlite with pgvector. Some AI work uses Google Gemini: page text is sent for graph extraction; text chunks and search questions are sent to create embeddings; and retrieved passages are sent to generate answers. When Chrome Built-in AI is enabled and available, supported filtering and preference tasks run on-device. If it is unavailable, recent page titles used for preference inference may also be sent to Gemini.
 
-Your API key is saved in `chrome.storage.local` when entered in extension settings. Keep `.env` private and never commit a real API key to a public repository.
+The Gemini API key you enter in Settings is saved in `chrome.storage.local`. Do not commit a real API key or your `.env` file to a public repository.
 
-## Built with
+## 🛠️ Built with
 
 - React, TypeScript, and Vite
 - Chrome Extensions Manifest V3
-- Google Gemini through the Vercel AI SDK
+- Google Gemini and the Vercel AI SDK
 - Chrome Built-in AI when supported
 - PGlite, pgvector, and IndexedDB
-- React Flow for graph visualization
+- React Flow for interactive graphs
 
-## Contributing
+## 🤝 Contributing
 
-Issues and pull requests are welcome. For a substantial change, open an issue first to discuss the proposal.
+Bug reports, ideas, and pull requests are welcome. For a larger change, open an issue first so the approach can be discussed.
